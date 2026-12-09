@@ -389,7 +389,92 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    ten = L["ten_lop"]
+    kich_thuoc = {im["id"]: (int(im["width"]), int(im["height"])) for im in L["coco"]["images"]}
+
+    def ve_mask(a, w, h):
+        """Vẽ mọi polygon của annotation ra mảng bool (h, w)."""
+        img = Image.new("1", (w, h), 0)
+        dr = ImageDraw.Draw(img)
+        seg = a.get("segmentation")
+        if isinstance(seg, list):
+            for poly in seg:
+                if isinstance(poly, list) and len(poly) >= 6:
+                    dr.polygon([(poly[i], poly[i + 1]) for i in range(0, len(poly) - 1, 2)], fill=1)
+        return np.array(img, dtype=bool)
+
+    def visible(p):
+        return p is not None and p["x"] != "" and p["y"] != "" and p["occluded"] == "0" and p["outside"] == "0"
+
+    for img_id, anns in L["anh"].items():
+        if img_id not in kich_thuoc:
+            continue
+        w, h = kich_thuoc[img_id]
+        persons = [a for a in anns if ten[a["category_id"]] == "person"]
+        belts = [a for a in anns if ten[a["category_id"]] == "seatbelt"]
+        masks = {b["id"]: ve_mask(b, w, h) for b in belts}
+        cheo = [b for b in belts if b.get("attributes", {}).get("part") == "diagonal"]
+
+        # 1) belt=fastened nhưng ghế không có mặt nạ dây chéo
+        ghe_co_nguoi = {p.get("attributes", {}).get("seat") for p in persons}
+
+        def mask_cua_nguoi_ghe_khac(p):
+            """Có mặt nạ dây chéo nằm trên người này nhưng ghi ghế không ai ngồi -> lỗi seat (Bài 1), không phải thiếu mask."""
+            x, y, bw, bh = p["bbox"]
+            for b in cheo:
+                bx, by, bbw, bbh = b["bbox"]
+                cx, cy = bx + bbw / 2, by + bbh / 2
+                if x <= cx <= x + bw and y <= cy <= y + bh and b.get("attributes", {}).get("seat") not in ghe_co_nguoi:
+                    return True
+            return False
+
+        def vai_bi_che(p):
+            """Cả hai vai (6, 7) không Visible -> không có căn cứ thấy dây chéo (thuộc belt_khong_can_cu)."""
+            pts = L["pose"].get(p["id"], {})
+            return bool(pts) and not visible(pts.get(6)) and not visible(pts.get(7))
+
+        for p in persons:
+            at = p.get("attributes", {})
+            s = at.get("seat")
+            if at.get("belt") == "fastened" and s:
+                if mask_cua_nguoi_ghe_khac(p) or vai_bi_che(p):
+                    continue
+                if not any(b.get("attributes", {}).get("seat") == s for b in cheo):
+                    flag("oms", img_id, f"ann={p['id']}", "thieu_mat_na", "cao", "Bài 2",
+                         f"{s} belt=fastened nhưng không có mặt nạ seatbelt part=diagonal")
+
+        # 2) cổ tay Visible nằm trong mặt nạ dây chéo (chỉ tô pixel nhìn thấy)
+        for p in persons:
+            pts = L["pose"].get(p["id"], {})
+            for b in cheo:
+                m = masks[b["id"]]
+                trung_tay = []
+                for k in (10, 11):
+                    q = pts.get(k)
+                    if not visible(q):
+                        continue
+                    x, y = int(round(float(q["x"]))), int(round(float(q["y"]))) 
+                    if 0 <= x < w and 0 <= y < h and m[y, x]:
+                        trung_tay.append(k)
+                if trung_tay:
+                    flag("oms", img_id, f"ann={b['id']};{p['id']}", "mat_na_phu_tay", "cao", "Bài 2",
+                         f"cổ tay {trung_tay} (Visible) của person {p['id']} nằm trong mặt nạ dây chéo "
+                         f"{b.get('attributes', {}).get('seat', '?')}")
+
+        # 3) hai mặt nạ trùng > 30% diện tích mặt nạ nhỏ hơn
+        for i in range(len(belts)):
+            for j in range(i + 1, len(belts)):
+                m1, m2 = masks[belts[i]["id"]], masks[belts[j]["id"]]
+                min_area = min(int(m1.sum()), int(m2.sum()))
+                if min_area <= 0:
+                    continue
+                ti = int(np.logical_and(m1, m2).sum()) / min_area
+                if ti > 0.30:
+                    flag("oms", img_id, f"ann={belts[i]['id']};{belts[j]['id']}", "mat_na_trung", "cao", "Bài 2",
+                         f"hai mặt nạ seatbelt chồng {ti:.0%} diện tích mặt nạ nhỏ hơn")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).

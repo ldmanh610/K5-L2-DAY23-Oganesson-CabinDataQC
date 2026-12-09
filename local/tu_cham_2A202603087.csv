@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,Hiểu quy trình lập ma trận phủ theo phụ kiện và điều kiện ánh sáng trong hoso/muc_tieu.json.,Ôn lại cách thiết kế kịch bản bổ sung cho các ô thiếu dữ liệu thật.
+Synthetic & domain gap,Day 17–18,2,Biết phân biệt dữ liệu real và synth để không để ảnh synthetic lọt vào tập test hay cờ nhầm thiếu phiếu.,Đọc thêm ví dụ xử lý domain gap khi trộn dữ liệu mô phỏng vào tập train.
+Pipeline & active learning,Day 19,2,Nắm được luồng máy quét tự động kết hợp người kiểm tay mẫu cờ và mẫu ngoài cờ để ước lượng lỗi lọt.,Luyện cách chọn mẫu ưu tiên mức cao khi lượng cờ lớn.
+Road elements & SVM,Day 20,2,Áp dụng được tư duy kiểm tra hình học và tách ngoại lệ hợp lệ sang bài toán dữ liệu trong cabin.,Xem lại checklist QC cho bài toán ngoài xe để đối chiếu với cabin.
+Gán nhãn DMS & OMS,Day 21–22,3,Nắm vững quy ước nhãn frame và sự kiện DMS cũng như cách đọc ảnh kiểm bằng xem.py để phân biệt lỗi nhãn và lỗi điểm Bài 3.,Rà lại quy tắc mặt nạ dây an toàn và pose 17 điểm khi gộp bài với nhóm.
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-3, TODO-4, quy tắc MAR/kịch bản trong src/kiem_cabin.py, xác nhận I-026 đến I-031 và rà soát Ô 4 trên CAB-B01.",Ôn lại quy trình nghiệm thu sau Rework trước khi chuyển lô sang Release.

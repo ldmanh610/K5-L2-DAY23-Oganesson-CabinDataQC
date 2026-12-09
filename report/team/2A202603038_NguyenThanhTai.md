@@ -17,7 +17,7 @@
    - Chạy kiểm chứng thực tế trên 10 bộ dữ liệu tự tạo: **5/5 cờ** cho 5 ca sai cố ý (`S1`–`S5`) và **0/5 cờ** cho 5 ca đúng hợp lệ (`D1`–`D5`), kèm ghi nhận 4 lỗi đã tự sửa từ bản nháp code AI.
 4. **Kiểm chéo & kiểm tay trên `lo/CAB-B01`:**
    - Kiểm chéo PR của **Hưng** (`TODO-3`, `TODO-4`, `tuychon_dms_mar_kich_ban`) và đối chiếu số liệu Ô 4 (`report/team/group_report.md`).
-   - Mở ảnh kiểm tay các cờ DMS Bài 3 bằng `src/xem.py dms` và kiểm 1 đoạn không bị cờ trên `lo/CAB-B01` để đóng góp vào `ket-qua/issue_list.csv` *(cập nhật mã `I-xxx` cụ thể sau khi Trang đánh số chốt danh sách)*.
+   - Mở ảnh kiểm tay 6 cờ DMS Bài 3 bằng `src/xem.py dms`, lưu ảnh vào `ket-qua/issue/dms_bai3_*.png` và kiểm 1 đoạn không bị cờ trên `lo/CAB-B01`; đã tổng hợp vào `ket-qua/issue_list.csv` với các mã **`I-020` đến `I-025`** (`I-020`: `cab_1002` `dao_trai_phai`, `I-021`: `cab_1005` `trung_point_id`, `I-022`: `cab_1006` `thieu_skeleton`, `I-023`: `cab_1006` `occ_va_out`, `I-024`: `cab_1001` `nhay_diem`, `I-025`: `cab_1007` `diem_ngoai_hop`).
 
 ## Điều rút ra
 

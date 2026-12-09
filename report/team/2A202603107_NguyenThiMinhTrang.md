@@ -19,6 +19,8 @@ Kiểm chứng:
 - `python -m unittest discover tests` → **8/8 pass**.
 - `python src/kiem_cabin.py luyen/CAB-L01 --out r_luyen.csv` + `python src/cham_report.py ...` → **precision bắt buộc 100%**, phần hồ sơ bắt buộc trúng đủ (`ten_that`, `gps`, `thieu_phieu`, `phieu_da_rut`, `phieu_thieu_muc`, `synth_trong_test`, `ro_ri_nguoi`, `o_thieu`); recall tổng còn thấp vì TODO-3→TODO-7 của nhóm khác chưa merge.
 - Chạy thử phần hồ sơ trên `lo/CAB-B01` thấy các nhóm cờ chính: phiếu không hợp lệ (`da_rut`, `nguoi_tick=nhan_vien`, thiếu tick), `phieu_sai_nguoi`, `thieu_phieu`, `synth_trong_test`, `ro_ri_nguoi`, `o_thieu`, và 3 cờ danh tính nâng cao.
+- Đã kiểm chéo nhánh `feat/manhdo-oms-mask` (TODO-6): unittest pass, `CAB-L01` không cờ nhầm Bài 2, `CAB-B01` ra 3 cờ mask khớp `issue_manhdo.csv`; chỉ lưu ý 2 nhánh skip bảo thủ `vai_bi_che` / `mask_cua_nguoi_ghe_khac`.
+- Đã chuẩn bị nháp `issue_list` local từ phần DMS của Tài, phần OMS mask của Mạnh Đỗ và cờ hồ sơ `CAB-B01`; sẽ đối chiếu lại với `ket-qua/report_CAB-B01.csv` sau khi nhóm merge đủ TODO.
 
 ## Điều rút ra
 

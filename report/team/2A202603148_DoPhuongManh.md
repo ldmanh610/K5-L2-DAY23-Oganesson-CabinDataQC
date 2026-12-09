@@ -1,7 +1,7 @@
 # Báo cáo cá nhân · Day 23
 
-- MSSV: `<điền MSSV>`
-- Họ và tên: Đỗ Mạnh (Mạnh Đỗ)
+- MSSV: 2A202603148
+- Họ và tên: Đỗ Phương Mạnh
 - Tên nhóm: Oganesson (K5 - L2)
 
 ## Phần việc và bằng chứng

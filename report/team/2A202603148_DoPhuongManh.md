@@ -12,6 +12,8 @@
 | Kiểm tay nửa đầu cờ OMS mức `cao` (Bài 1 + Bài 2) trên `CAB-B01` | 6 dòng trong `ket-qua/issue_manhdo.csv` (Trang gom và đánh lại mã `I-xxx`), ảnh cắt trong `ket-qua/issue/oms_*.png` |
 | Kiểm 2 ảnh OMS không bị cờ | `ket-qua/issue/oms_5_ngoai_co_hop_le.png`, `ket-qua/issue/oms_30_ngoai_co_hop_le.png` |
 | Kiểm chéo | Review PR của Trang (TODO-1, TODO-2); PR của mình nhờ Đức Mạnh review |
+| Unit test TODO-6 | `tests/test_todo6.py`: 12 test, gồm 5 ca sai → đúng 1 cờ mỗi ca, 6 ca hợp lệ/biên → 0 cờ, và 1 test chấm trên CAB-L01 (đủ lỗi Bài 2, 0 cờ nhầm). `python -m unittest discover tests` chạy qua cả 20 test |
+| Hỗ trợ OMS nâng cao (điểm cộng của Đức Mạnh) | `ket-qua/oms_nang_cao_doi_chung.md`: 5 lỗi thật và 9 mẫu hợp lệ đối chứng trên CAB-B01 đã mở ảnh, kèm logic gợi ý và giới hạn cho 4 quy tắc |
 
 **TODO-6 làm gì:** vẽ từng polygon `seatbelt` thành mask nhị phân bằng `PIL.ImageDraw.polygon`, rồi dùng `numpy` để kiểm 3 quy tắc:
 

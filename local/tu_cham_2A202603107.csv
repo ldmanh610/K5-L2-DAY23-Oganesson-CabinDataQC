@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Em theo đúng phạm vi đề, đọc manifest/phiếu/chia_tap/muc_tieu và chọn mẫu kiểm tay thay vì thu thập bừa.","Trước Day24 em sẽ lập checklist nguồn cabin: manifest.csv, phieu_dong_y.csv, chia_tap.csv, nguoi_tham_gia.csv, muc_tieu.json và ghi rõ cột script đọc."
+Synthetic & domain gap,Day 17–18,2,"Em phân biệt source=synth/real, biết synthetic không cần phiếu và không được nằm ở test.","Em sẽ ghi 1 ví dụ synthetic hợp lệ vào issue_list/ghi chú để nhóm không cờ nhầm synth_khong_phieu."
+Pipeline & active learning,Day 19,2,"Em hiểu report QC chỉ là câu hỏi, phải mở ảnh/bảng để quyết loi_that hay hop_le.","Em sẽ viết sẵn 2 dòng issue_list hoso đủ 11 cột làm mẫu chuẩn cho nhóm."
+Road elements & SVM,Day 20,2,"Em đã đọc/diễn giải phần IAA và slide data Day20 nhưng chưa trực tiếp train SVM.","Trước Day24 em sẽ xem lại metric IAA/F1 và ghi 1 đoạn giải thích ngắn vào changelog/report."
+Gán nhãn DMS & OMS,Day 21–22,3,"Em gán độc lập R2 OMS/Pose Day22, sửa seat/can_review và tham gia phân xử bất đồng.","Em sẽ dùng kinh nghiệm seat theo hông và pose L/R để kiểm nhanh các cờ OMS mức cao trong issue_list."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Em viết TODO-1/TODO-2 kiểm phiếu/chia tập/ma trận và danh tính nâng cao, unittest pass trên CAB-L01.","Em sẽ hoàn thiện phần hoso trong issue_list: 5-6 cờ + 5 dòng ngoài cờ sau khi có report_CAB-B01.csv."
